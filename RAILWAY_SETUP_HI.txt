@@ -1,0 +1,34 @@
+KRSS ENTERPRISE 3.0 — RAILWAY SETUP (HINDI)
+==========================================
+
+ZIP me project folder ke andar ke sabhi files GitHub repository ke root me upload karein.
+Purani files ko replace karne se pehle GitHub par current version ka backup bana lein.
+
+RAILWAY:
+1. Railway me KRSS service kholen aur GitHub repository/branch connected rakhein.
+2. Commit push hone par deployment complete hone dein.
+3. Service Variables me NODE_ENV=production set karein.
+4. Admin password hash banane ke liye trusted computer/terminal me project folder se
+   `npm run hash-password` chalayein. 12+ characters ka naya, unique password type karein.
+   Terminal jo ADMIN_PASSWORD_HASH=... line de, us poori value ko Railway Variables me
+   ADMIN_PASSWORD_HASH ke naam se save karein. Plain password GitHub ya chat me na daalein.
+5. Railway health check path `/healthz` rakhein.
+6. Persistent Volume ko app ke `private` folder par mount karein, kyunki JSON data aur login sessions dono wahi store hote hain. Mount path app root ke hisaab se Railway me verify karein.
+7. Deploy ke baad HTTPS website khol kar /healthz aur /admin check karein.
+
+IMPORTANT:
+- Purane visitor chat IDs par pehli baar token nahi hoga; visitor ko website par nayi chat start
+  karni pad sakti hai. Yeh privacy fix ke karan hai.
+- Login sessions private/sessions.json me save hote hain. Railway par private folder persistent volume par mount hona zaroori hai; multi-instance deployment ke liye shared database/Redis session store abhi bhi chahiye.
+- PostgreSQL schema diya gaya hai lekin active PostgreSQL adapter abhi nahi hai.
+- CEO-only login implemented hai; alag HR/Finance/Guard accounts abhi enabled nahi hain.
+- OTP, SMS, WhatsApp, email, online payments, GPS/geofence aur cloud backups provider setup
+  aur additional integration ke bina active nahi honge.
+- Live staff/client personal data daalne se pehle staging test, persistent storage, security
+  review aur applicable legal review complete karein.
+
+PATCH 4.0:
+- Email validation regex fix kiya gaya hai.
+- CEO display name Tiwari Amit hai; purana Amit Tiwari login alias compatibility ke liye chalta hai.
+- Sessions private/sessions.json me persist hote hain.
+- `npm run check` se server syntax verify karein.

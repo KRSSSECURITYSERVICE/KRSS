@@ -1,0 +1,8 @@
+.env
+private/data.json
+private/uploads/
+
+backups/
+node_modules/
+private/sessions.json
+private/sessions.json.tmp

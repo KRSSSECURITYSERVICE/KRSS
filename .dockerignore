@@ -1,0 +1,7 @@
+node_modules
+.git
+.env
+*.log
+private/sessions.json
+private/uploads
+QA_REPORT_4.0.txt

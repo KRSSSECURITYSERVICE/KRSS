@@ -1,0 +1,14 @@
+{
+  "name": "krss-securities-secure-site",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js",
+    "hash-password": "node scripts/hash-password.js",
+    "backup": "node scripts/backup-json.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

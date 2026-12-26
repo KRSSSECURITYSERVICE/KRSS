@@ -1,0 +1,31 @@
+KRSS ENTERPRISE 4.0 — RAILWAY DEPLOYMENT
+=======================================
+
+Deployment configuration is included (Dockerfile, .dockerignore, railway.toml).
+This ZIP is prepared for Railway, but it has NOT been deployed: deployment requires
+access to the user's Railway account and connected GitHub repository.
+
+1. Extract this ZIP.
+2. Upload the CONTENTS of KRSS_ENTERPRISE_3_0 folder to the ROOT of a new GitHub repo.
+3. In Railway: New Project -> Deploy from GitHub Repo -> select that repo.
+4. Open the service -> Variables:
+   NODE_ENV=production
+   ADMIN_PASSWORD_HASH=<generated locally with: npm run hash-password>
+5. Add a Railway Volume and mount it at /app/private.
+   This is required for private/data.json, sessions and uploads to survive restarts.
+6. Settings -> Networking -> Generate Domain.
+7. Health check path is already configured as /healthz.
+8. After deployment, open https://YOUR-DOMAIN/healthz and verify HTTP 200.
+9. Open https://YOUR-DOMAIN/admin and test CEO login.
+
+SECURITY:
+- Generate a NEW strong owner password locally; do not send it in chat.
+- Never commit .env, private/data.json, private/sessions.json or real credentials.
+- Back up existing data before replacing an existing production repository.
+- Do not enter real customer/employee data until restore, access-control and security
+  checks have been completed.
+
+Limitations:
+- This package still uses local JSON persistence; PostgreSQL adapter is not active.
+- Multi-instance shared sessions, email/OTP delivery, WhatsApp, payments, GPS
+  geofencing, malware scanning and off-site backup integrations are not live.

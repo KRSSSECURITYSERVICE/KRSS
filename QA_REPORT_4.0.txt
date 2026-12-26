@@ -1,0 +1,38 @@
+KRSS ENTERPRISE 4.0 — QA REPORT
+================================
+
+Changes in this update
+- Fixed the member email validation regular expression.
+- Standardized CEO/Owner display name to Tiwari Amit.
+- Kept Amit Tiwari as a backward-compatible owner login alias.
+- Added file-backed session persistence at private/sessions.json.
+- Added private session files to .gitignore.
+- Updated package version and Railway setup notes.
+- Preserved existing website pages, assets, dashboard modules and JSON data structure.
+
+Tests performed
+- node --check server.js: PASS
+- GET /healthz: PASS (200)
+- Invalid email registration rejected: PASS (400)
+- CEO login using Tiwari Amit: PASS
+- CEO dashboard access after server restart using saved session: PASS
+- CEO creates a Guard profile: PASS (201)
+- Member account registration: PASS (201)
+- Member email/password login: PASS (200)
+
+Important deployment requirements
+- Node.js 18+
+- Set ADMIN_PASSWORD_HASH in Railway Variables using npm run hash-password.
+- Mount the private directory on persistent storage.
+- Set NODE_ENV=production and use HTTPS.
+- Never commit .env, passwords, session files or private/data.json.
+
+Still not activated by this patch
+- PostgreSQL adapter/migration (SQL schema remains a migration foundation).
+- Separate enforced HR/Finance/Guard/Field Officer/Owner roles.
+- Email verification/OTP delivery, WhatsApp and payment gateways.
+- GPS geofencing, malware scanning and encrypted off-site backup automation.
+- Shared session store for multi-instance deployment.
+
+Do not use real staff/client data until the remaining integrations, security review,
+backup/restore testing and applicable legal review are complete.
